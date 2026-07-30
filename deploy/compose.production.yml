@@ -1,0 +1,194 @@
+name: galaxy-chicken
+
+x-user-api-environment: &user-api-environment
+  NODE_ENV: production
+  PORT: "5000"
+  TRUST_PROXY: "${TRUST_PROXY_HOPS:-2}"
+  ALLOWED_ORIGINS: "https://${USER_WEB_HOST:?set USER_WEB_HOST}"
+  DB_DRIVER: tedious
+  DB_SERVER: "${DB_SERVER:?set DB_SERVER}"
+  DB_DATABASE: "${DB_DATABASE:?set DB_DATABASE}"
+  DB_USER: "${DB_USER:?set DB_USER}"
+  DB_PASSWORD: "${DB_PASSWORD:?set DB_PASSWORD}"
+  DB_PORT: "${DB_PORT:-1433}"
+  DB_ENCRYPT: "true"
+  DB_TRUST_CERTIFICATE: "false"
+  DB_POOL_MAX: "${DB_POOL_MAX:-20}"
+  DB_POOL_MIN: "${DB_POOL_MIN:-0}"
+  JWT_SECRET: "${USER_JWT_SECRET:?set USER_JWT_SECRET}"
+  JWT_EXPIRES_IN: "${USER_JWT_EXPIRES_IN:-7d}"
+  ALLOW_DEMO_PAYMENTS: "false"
+  DISABLE_RATE_LIMITS: "false"
+  PAYOUTS_ENABLED: "${PAYOUTS_ENABLED:-false}"
+  FINANCIAL_DATA_KEY: "${FINANCIAL_DATA_KEY:-}"
+  REALTIME_MODE: redis
+  REDIS_URL: "${REDIS_URL:?set REDIS_URL to a rediss URL}"
+  EMAIL_USER: "${EMAIL_USER:-}"
+  EMAIL_PASS: "${EMAIL_PASS:-}"
+  EMAIL_FROM_NAME: "${EMAIL_FROM_NAME:-Galaxy Chicken}"
+  EMAIL_CONNECTION_TIMEOUT_MS: "${EMAIL_CONNECTION_TIMEOUT_MS:-10000}"
+  EMAIL_SOCKET_TIMEOUT_MS: "${EMAIL_SOCKET_TIMEOUT_MS:-15000}"
+  OPENWEATHER_API_KEY: "${OPENWEATHER_API_KEY:-}"
+  GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+
+x-admin-api-environment: &admin-api-environment
+  NODE_ENV: production
+  PORT: "5001"
+  TRUST_PROXY: "${TRUST_PROXY_HOPS:-2}"
+  ALLOWED_ORIGINS: "https://${ADMIN_WEB_HOST:?set ADMIN_WEB_HOST}"
+  DB_DRIVER: tedious
+  DB_SERVER: "${DB_SERVER:?set DB_SERVER}"
+  DB_DATABASE: "${DB_DATABASE:?set DB_DATABASE}"
+  DB_USER: "${DB_USER:?set DB_USER}"
+  DB_PASSWORD: "${DB_PASSWORD:?set DB_PASSWORD}"
+  DB_PORT: "${DB_PORT:-1433}"
+  DB_ENCRYPT: "true"
+  DB_TRUST_CERTIFICATE: "false"
+  JWT_SECRET: "${ADMIN_JWT_SECRET:?set ADMIN_JWT_SECRET}"
+  JWT_EXPIRES_IN: "${ADMIN_JWT_EXPIRES_IN:-8h}"
+  DISABLE_RATE_LIMITS: "false"
+  PAYOUTS_ENABLED: "${PAYOUTS_ENABLED:-false}"
+  FINANCIAL_DATA_KEY: "${FINANCIAL_DATA_KEY:-}"
+
+services:
+  migrate:
+    profiles: ["migration"]
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: migration
+    image: "galaxy-chicken/migration:${IMAGE_TAG:?set immutable IMAGE_TAG}"
+    environment: *user-api-environment
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: "no"
+    networks:
+      - backend
+
+  user-api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: user-api
+    image: "galaxy-chicken/user-api:${IMAGE_TAG:?set immutable IMAGE_TAG}"
+    environment: *user-api-environment
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    volumes:
+      - user-uploads:/srv/app/apps/user-api/uploads
+    expose:
+      - "5000"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:5000/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 4
+    stop_grace_period: 15s
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      - backend
+      - edge
+
+  admin-api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: admin-api
+    image: "galaxy-chicken/admin-api:${IMAGE_TAG:?set immutable IMAGE_TAG}"
+    environment: *admin-api-environment
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    volumes:
+      - user-uploads:/srv/app/apps/user-api/uploads:ro
+    expose:
+      - "5001"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:5001/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 4
+    stop_grace_period: 15s
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      - backend
+      - edge
+
+  edge:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: edge
+      args:
+        VITE_API_BASE_URL: /api
+        VITE_ADMIN_API_BASE_URL: /api
+        VITE_GOOGLE_MAPS_API_KEY: "${VITE_GOOGLE_MAPS_API_KEY:-}"
+        VITE_TURN_URL: "${VITE_TURN_URL:-}"
+        VITE_TURN_USERNAME: "${VITE_TURN_USERNAME:-}"
+        VITE_TURN_CREDENTIAL: "${VITE_TURN_CREDENTIAL:-}"
+    image: "galaxy-chicken/edge:${IMAGE_TAG:?set immutable IMAGE_TAG}"
+    environment:
+      USER_WEB_HOST: "${USER_WEB_HOST:?set USER_WEB_HOST}"
+      ADMIN_WEB_HOST: "${ADMIN_WEB_HOST:?set ADMIN_WEB_HOST}"
+    init: true
+    read_only: true
+    tmpfs:
+      - /etc/nginx/conf.d:size=1m,mode=0755
+      - /var/cache/nginx:size=32m,mode=0755
+      - /var/run:size=1m,mode=0755
+      - /tmp:size=8m,mode=1777
+    ports:
+      - "${EDGE_BIND_ADDRESS:-127.0.0.1}:${EDGE_PORT:-8080}:8080"
+    depends_on:
+      user-api:
+        condition: service_healthy
+      admin-api:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "wget -qO- http://127.0.0.1:8080/edge-health >/dev/null || exit 1"
+      interval: 15s
+      timeout: 5s
+      start_period: 10s
+      retries: 4
+    stop_grace_period: 10s
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - edge
+
+networks:
+  backend:
+  edge:
+
+volumes:
+  user-uploads:

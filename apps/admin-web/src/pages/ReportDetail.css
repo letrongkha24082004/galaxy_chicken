@@ -1,0 +1,113 @@
+.report-detail-page {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.report-detail-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.report-back {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--accent);
+}
+
+.report-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.report-detail-card {
+  margin-bottom: 18px;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 14px;
+  background: var(--bg-card);
+}
+
+.report-detail-card h2 {
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+.report-detail-card dl {
+  display: grid;
+  gap: 12px;
+}
+
+.report-detail-card dl div {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 12px;
+}
+
+.report-detail-card dt,
+.reported-user span,
+.violation-list span,
+.violation-list small {
+  color: var(--text-secondary);
+}
+
+.reported-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.reported-user img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.reported-user div,
+.violation-list > div {
+  display: grid;
+  gap: 4px;
+}
+
+.reported-content {
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--bg-secondary);
+}
+
+.reported-content small {
+  color: var(--text-secondary);
+}
+
+.violation-list {
+  display: grid;
+  gap: 12px;
+}
+
+.violation-list > div {
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--bg-secondary);
+}
+
+.report-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.report-detail-actions button {
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .report-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}

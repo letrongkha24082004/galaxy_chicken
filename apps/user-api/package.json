@@ -1,0 +1,32 @@
+{
+  "name": "@galaxy-chicken/user-api",
+  "version": "3.0.0",
+  "description": "Galaxy Chicken user REST and realtime API",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "node --test test/*.test.js",
+    "check": "node ../../scripts/check-javascript.mjs src"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@socket.io/redis-adapter": "^8.3.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "msnodesqlv8": "^5.2.3",
+    "mssql": "^12.7.0",
+    "multer": "^2.2.0",
+    "nodemailer": "^9.0.3",
+    "redis": "^5.8.2",
+    "socket.io": "^4.7.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

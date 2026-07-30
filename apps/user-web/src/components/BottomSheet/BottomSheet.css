@@ -1,0 +1,127 @@
+.bottom-sheet-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.bottom-sheet {
+  width: 100%;
+  max-height: 90vh;
+  background: var(--secondary-black);
+  border-radius: 20px 20px 0 0;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s ease;
+  overflow: hidden;
+}
+
+.bottom-sheet-fullscreen {
+  max-height: var(--app-viewport-height, 100dvh);
+  border-radius: 0;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.bottom-sheet-handle {
+  padding: 12px 0 8px;
+  display: flex;
+  justify-content: center;
+  cursor: grab;
+}
+
+.bottom-sheet-handle:active {
+  cursor: grabbing;
+}
+
+.handle-bar {
+  width: 40px;
+  height: 4px;
+  background: var(--dark-gray);
+  border-radius: 2px;
+}
+
+.bottom-sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--dark-gray);
+}
+
+.bottom-sheet-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-white);
+}
+
+.bottom-sheet-close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--dark-gray);
+  color: var(--text-white);
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.bottom-sheet-close:active {
+  transform: scale(0.9);
+  background: var(--primary-pink);
+}
+
+.bottom-sheet-content {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px 20px;
+}
+
+/* Desktop - convert to modal */
+@media (min-width: 769px) {
+  .bottom-sheet-overlay {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .bottom-sheet {
+    max-width: 500px;
+    max-height: 80vh;
+    border-radius: 16px;
+    animation: scaleIn 0.2s ease;
+  }
+
+  .bottom-sheet-fullscreen {
+    max-width: 90vw;
+    max-height: 90vh;
+    border-radius: 16px;
+  }
+
+  @keyframes scaleIn {
+    from { 
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to { 
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .bottom-sheet-handle {
+    display: none;
+  }
+}

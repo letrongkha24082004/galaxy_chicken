@@ -1,0 +1,207 @@
+/* ==================== MOBILE BOTTOM NAVIGATION - DEMO STYLE ==================== */
+/* 💎 6 ITEMS LAYOUT - GLASSMORPHISM DESIGN 💎 */
+
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: calc(65px + env(safe-area-inset-bottom, 0px));
+  background: rgba(26, 26, 46, 0.98);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(45, 45, 68, 0.8);
+  padding: 0 10px;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  z-index: 1000;
+}
+
+@media (max-width: 768px) {
+  .mobile-bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+  }
+}
+
+.mobile-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 12px;
+  color: #a0a0b0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  position: relative;
+}
+
+.mobile-nav-item span:not(.nav-badge) {
+  font-size: 0.7rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.mobile-nav-item svg {
+  width: 24px;
+  height: 24px;
+  transition: all 0.2s ease;
+  stroke-width: 2;
+}
+
+/* ==================== BADGE ==================== */
+.nav-badge {
+  position: absolute;
+  top: 2px;
+  right: 6px;
+  background: linear-gradient(135deg, #ff69b4, #ff1493);
+  color: white;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  font-size: 0.65rem !important;
+  font-weight: 700 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  box-shadow: 0 2px 8px rgba(255, 105, 180, 0.5);
+  animation: badgePulse 2s infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* ==================== ACTIVE STATE ==================== */
+.mobile-nav-item.active {
+  color: #ff69b4;
+}
+
+.mobile-nav-item.active svg {
+  color: #ff69b4;
+  filter: drop-shadow(0 0 8px rgba(255, 105, 180, 0.5));
+}
+
+.mobile-nav-item.active span:not(.nav-badge) {
+  color: #ff69b4;
+  font-weight: 600;
+}
+
+/* Active indicator dot */
+.mobile-nav-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  background: #ff69b4;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(255, 105, 180, 0.8);
+}
+
+/* ==================== TAP EFFECT ==================== */
+.mobile-nav-item:active {
+  transform: scale(0.85);
+}
+
+.mobile-nav-item:active svg {
+  transform: scale(1.1);
+}
+
+/* ==================== HOVER EFFECT (Desktop/Tablet) ==================== */
+@media (hover: hover) {
+  .mobile-nav-item:hover:not(.active) {
+    color: rgba(255, 255, 255, 0.8);
+  }
+}
+
+/* ==================== LIGHT MODE ==================== */
+:root[data-theme="light"] .mobile-bottom-nav {
+  background: rgba(255, 255, 255, 0.95);
+  border-top-color: rgba(0, 0, 0, 0.1);
+}
+
+:root[data-theme="light"] .mobile-nav-item {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+:root[data-theme="light"] .mobile-nav-item.active {
+  color: #ff8c00;
+}
+
+:root[data-theme="light"] .mobile-nav-item.active svg {
+  color: #ff8c00;
+}
+
+:root[data-theme="light"] .mobile-nav-item.active span:not(.nav-badge) {
+  color: #ff8c00;
+}
+
+:root[data-theme="light"] .nav-badge {
+  background: #ff8c00;
+}
+
+/* ==================== SMALL SCREENS (6 items) ==================== */
+@media (max-width: 375px) {
+  .mobile-nav-item {
+    padding: 6px 8px;
+  }
+
+  .mobile-nav-item svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .mobile-nav-item span:not(.nav-badge) {
+    font-size: 0.6rem;
+  }
+
+  .nav-badge {
+    top: 2px;
+    right: 4px;
+    min-width: 14px;
+    height: 14px;
+    font-size: 0.55rem !important;
+  }
+}
+
+/* ==================== LANDSCAPE MODE ==================== */
+@media (max-width: 900px) and (orientation: landscape) {
+  .mobile-bottom-nav {
+    height: 50px;
+    padding: 4px 16px;
+  }
+
+  .mobile-nav-item {
+    flex-direction: row;
+    gap: 6px;
+    padding: 8px 12px;
+  }
+
+  .mobile-nav-item span:not(.nav-badge) {
+    font-size: 0.75rem;
+  }
+
+  .mobile-nav-item svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* ==================== REDUCED MOTION ==================== */
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav-item,
+  .mobile-nav-item svg,
+  .mobile-nav-item span {
+    transition: none !important;
+  }
+}

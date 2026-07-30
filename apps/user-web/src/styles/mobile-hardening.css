@@ -1,0 +1,354 @@
+/*
+ * Mobile hardening layer.
+ * Loaded after the original styles so desktop visuals stay intact while mobile
+ * receives predictable viewport, touch, focus and safe-area behavior.
+ */
+
+:root {
+  --app-viewport-height: 100dvh;
+  --keyboard-inset: 0px;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+button,
+a,
+input,
+select,
+textarea,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--primary-pink);
+  outline-offset: 3px;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+@supports not (height: 100dvh) {
+  body {
+    min-height: var(--app-viewport-height);
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --mobile-header-content-height: 60px;
+    --mobile-nav-content-height: 65px;
+    --header-height: calc(var(--mobile-header-content-height) + var(--safe-area-top));
+    --nav-height: calc(var(--mobile-nav-content-height) + var(--safe-area-bottom));
+  }
+
+  html {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    width: 100%;
+    min-height: var(--app-viewport-height);
+    padding-top: 0 !important;
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
+  }
+
+  .layout {
+    width: 100%;
+    min-height: var(--app-viewport-height);
+  }
+
+  .main-content {
+    width: 100% !important;
+    height: calc(var(--app-viewport-height) - var(--header-height)) !important;
+    min-height: 0 !important;
+    margin: var(--header-height) 0 0 !important;
+    padding: 0 0 var(--nav-height) !important;
+    overflow: hidden !important;
+  }
+
+  .page-content {
+    min-width: 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .page-content.no-header {
+    width: 100%;
+    height: var(--app-viewport-height) !important;
+    margin-top: calc(-1 * var(--header-height)) !important;
+    overflow: hidden;
+  }
+
+  .header {
+    height: var(--header-height) !important;
+    min-height: var(--header-height);
+    padding:
+      var(--safe-area-top)
+      max(12px, var(--safe-area-right))
+      0
+      max(12px, var(--safe-area-left)) !important;
+  }
+
+  .mobile-bottom-nav {
+    min-height: var(--nav-height);
+    padding-right: max(4px, var(--safe-area-right));
+    padding-left: max(4px, var(--safe-area-left));
+  }
+
+  .mobile-nav-item {
+    min-width: 0;
+    min-height: 48px;
+    flex: 1 1 0;
+    padding: 6px 2px;
+  }
+
+  .header-icon,
+  .header-btn,
+  .mobile-search-form > button,
+  .utilities-header > button,
+  .mobile-back-btn,
+  .post-menu,
+  .remove-file,
+  .action-btn,
+  .gv-action,
+  .gv-close-btn,
+  .story-close-btn,
+  .story-delete-btn,
+  .close-btn {
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+
+  input,
+  select,
+  textarea,
+  .input-group input,
+  .chat-input input,
+  .search-input-wrapper input,
+  .create-post textarea,
+  .comment-input input {
+    font-size: 16px !important;
+  }
+
+  .home {
+    height: auto !important;
+    min-height: 100%;
+    overflow: visible !important;
+  }
+
+  .home-main,
+  .home-feed,
+  .home-sidebar {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .messages-container {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0;
+    margin: 0 !important;
+  }
+
+  .conversations-panel,
+  .chat-panel {
+    min-height: 0;
+  }
+
+  .messages-list,
+  .conversations-list {
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .chat-input {
+    padding-bottom: max(10px, var(--safe-area-bottom)) !important;
+  }
+
+  .galaxy-video-page {
+    --gv-item-height: calc(var(--app-viewport-height) - var(--nav-height));
+    width: 100% !important;
+    height: var(--gv-item-height) !important;
+    inset: 0 0 var(--nav-height) 0 !important;
+    margin: 0 !important;
+    padding-top: var(--safe-area-top) !important;
+  }
+
+  .gv-video-item {
+    height: var(--gv-item-height) !important;
+  }
+
+  .gv-video-player.portrait,
+  .gv-video-player.landscape {
+    max-height: var(--gv-item-height) !important;
+  }
+
+  .mobile-search-modal,
+  .mobile-utilities-modal {
+    height: var(--app-viewport-height);
+    padding-bottom: max(12px, var(--safe-area-bottom));
+    overscroll-behavior: contain;
+  }
+
+  .mobile-search-results,
+  .mobile-utilities-content {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal-overlay,
+  .share-modal-overlay,
+  .image-viewer-overlay {
+    padding:
+      max(12px, var(--safe-area-top))
+      max(12px, var(--safe-area-right))
+      max(12px, var(--safe-area-bottom))
+      max(12px, var(--safe-area-left));
+  }
+
+  .modal-content,
+  .share-modal,
+  .bottom-sheet {
+    max-height: calc(var(--app-viewport-height) - var(--safe-area-top) - var(--safe-area-bottom) - 24px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .keyboard-open .mobile-bottom-nav {
+    transform: translateY(110%);
+    pointer-events: none;
+  }
+
+  .keyboard-open .main-content {
+    padding-bottom: 0 !important;
+  }
+
+  .keyboard-open .chat-input {
+    padding-bottom: 8px !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .mobile-nav-item span:not(.nav-badge) {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .utilities-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 768px) and (orientation: landscape) {
+  :root {
+    --mobile-header-content-height: 50px;
+    --mobile-nav-content-height: 52px;
+  }
+
+  .mobile-bottom-nav {
+    height: var(--nav-height) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .auth-page,
+  .loading-screen {
+    min-height: var(--app-viewport-height) !important;
+  }
+
+  .auth-page {
+    padding:
+      max(16px, var(--safe-area-top))
+      max(12px, var(--safe-area-right))
+      max(16px, var(--safe-area-bottom))
+      max(12px, var(--safe-area-left));
+  }
+
+  .friends-page,
+  .profile-page {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+
+  .calculator-overlay,
+  .calendar-overlay,
+  .chatbot-overlay,
+  .create-group-overlay,
+  .map-overlay,
+  .spinwheel-overlay,
+  .video-call-overlay,
+  .weather-modal-overlay,
+  .bottom-sheet-overlay,
+  .story-viewer,
+  .create-story-modal,
+  .camera-modal,
+  .archive-modal {
+    width: 100%;
+    height: var(--app-viewport-height);
+    padding:
+      max(10px, var(--safe-area-top))
+      max(10px, var(--safe-area-right))
+      max(10px, var(--safe-area-bottom))
+      max(10px, var(--safe-area-left));
+  }
+
+  .calculator-modal,
+  .calendar-modal,
+  .chatbot-modal,
+  .create-group-modal,
+  .map-modal,
+  .spinwheel-modal,
+  .video-call-container,
+  .weather-modal {
+    max-width: 100%;
+    max-height: calc(var(--app-viewport-height) - var(--safe-area-top) - var(--safe-area-bottom) - 20px);
+  }
+
+  .map-modal,
+  .video-call-container {
+    height: 100%;
+  }
+
+  .toast-container {
+    bottom: calc(var(--nav-height) + 12px);
+    padding-right: var(--safe-area-right);
+    padding-left: var(--safe-area-left);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

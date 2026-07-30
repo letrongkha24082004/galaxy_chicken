@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      NODE_ENV: test
+      JWT_SECRET: ci-only-secret-that-is-longer-than-thirty-two-characters
+      DB_DRIVER: tedious
+      DB_SERVER: localhost
+      DB_DATABASE: galaxy_chicken_ci
+      DB_USER: ci_user
+      DB_PASSWORD: ci-password-not-used-by-unit-tests
+      DB_ENCRYPT: "false"
+      DB_TRUST_CERTIFICATE: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run ci

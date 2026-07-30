@@ -1,0 +1,720 @@
+.settings-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.settings-profile-card {
+  background: var(--secondary-black);
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  border: 1px solid var(--dark-gray);
+  margin-bottom: 20px;
+}
+
+.profile-avatar-section {
+  margin-bottom: 20px;
+}
+
+.profile-avatar-wrapper {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+}
+
+.profile-avatar-wrapper img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 4px solid var(--primary-pink);
+  object-fit: cover;
+}
+
+.change-avatar-btn {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  width: 36px;
+  height: 36px;
+  background: var(--gradient-pink);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.change-avatar-btn:hover {
+  transform: scale(1.1);
+}
+
+.change-avatar-btn:disabled {
+  opacity: 0.7;
+}
+
+.profile-info-section h2 {
+  font-size: 1.5rem;
+  margin-bottom: 5px;
+}
+
+.profile-email {
+  color: var(--text-gray);
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.profile-bio {
+  color: var(--light-pink);
+  font-size: 0.95rem;
+}
+
+.view-profile-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px;
+  background: var(--dark-gray);
+  color: var(--text-white);
+  border-radius: 12px;
+  margin-top: 20px;
+  transition: all 0.3s ease;
+}
+
+.view-profile-btn:hover {
+  background: var(--gradient-pink);
+}
+
+/* Success/Error Messages */
+.settings-success {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid #22c55e;
+  color: #22c55e;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.settings-error {
+  background: rgba(255, 71, 87, 0.1);
+  border: 1px solid #ff4757;
+  color: #ff4757;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.settings-section {
+  background: var(--secondary-black);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid var(--dark-gray);
+  margin-bottom: 20px;
+}
+
+.settings-section h3 {
+  font-size: 1rem;
+  color: var(--text-gray);
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--dark-gray);
+}
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  padding: 16px;
+  background: var(--dark-gray);
+  color: var(--text-white);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.settings-item:hover {
+  background: var(--primary-black);
+  border-left: 3px solid var(--primary-pink);
+}
+
+.settings-item svg:first-child {
+  color: var(--primary-pink);
+}
+
+.settings-item-info {
+  flex: 1;
+  text-align: left;
+}
+
+.settings-item-info span {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 3px;
+}
+
+.settings-item-info p {
+  font-size: 0.8rem;
+  color: var(--text-gray);
+}
+
+.settings-item svg:last-child {
+  color: var(--text-gray);
+}
+
+/* Static settings item (with select) */
+.settings-item-static {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  padding: 16px;
+  background: var(--dark-gray);
+  color: var(--text-white);
+  border-radius: 12px;
+}
+
+.settings-item-static svg:first-child {
+  color: var(--primary-pink);
+}
+
+.privacy-select {
+  padding: 8px 12px;
+  background: var(--secondary-black);
+  color: var(--text-white);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  border: 1px solid var(--dark-gray);
+  cursor: pointer;
+}
+
+.privacy-select:hover {
+  border-color: var(--primary-pink);
+}
+
+.logout-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px;
+  background: transparent;
+  color: #ff4757;
+  border: 2px solid #ff4757;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+  background: #ff4757;
+  color: white;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: var(--secondary-black);
+  border-radius: 16px;
+  width: 420px;
+  max-width: 95%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--dark-gray);
+}
+
+.modal-content.modal-large {
+  width: 550px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid var(--dark-gray);
+}
+
+.modal-header h3 {
+  font-size: 1.2rem;
+  background: var(--gradient-pink);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.close-modal-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--dark-gray);
+  color: var(--text-white);
+  border-radius: 50%;
+}
+
+.close-modal-btn:hover {
+  background: #ff4757;
+}
+
+.modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.modal-error {
+  background: rgba(255, 71, 87, 0.1);
+  border: 1px solid #ff4757;
+  color: #ff4757;
+  padding: 10px;
+  border-radius: 8px;
+  margin: 0 20px 15px;
+  font-size: 0.9rem;
+}
+
+.modal-success {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid #22c55e;
+  color: #22c55e;
+  padding: 10px;
+  border-radius: 8px;
+  margin: 0 20px 15px;
+  font-size: 0.9rem;
+}
+
+/* Form Styles */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.preference-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--dark-gray);
+  color: var(--text-white);
+}
+
+.preference-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary-pink);
+}
+
+.form-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: var(--text-gray);
+}
+
+.form-group label svg {
+  color: var(--primary-pink);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 12px 15px;
+  background: var(--dark-gray);
+  color: var(--text-white);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--primary-pink);
+  outline: none;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--text-gray);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-group select {
+  cursor: pointer;
+}
+
+.password-input {
+  display: flex;
+  align-items: center;
+  background: var(--dark-gray);
+  border-radius: 10px;
+  border: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+
+.password-input:focus-within {
+  border-color: var(--primary-pink);
+}
+
+.password-input input {
+  flex: 1;
+  background: transparent;
+  border: none;
+}
+
+.password-input input:focus {
+  border: none;
+}
+
+.password-input button {
+  padding: 10px;
+  background: transparent;
+  color: var(--text-gray);
+}
+
+.password-input button:hover {
+  color: var(--primary-pink);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 15px;
+  padding: 20px;
+  border-top: 1px solid var(--dark-gray);
+}
+
+.modal-actions .cancel-btn,
+.modal-actions .save-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.modal-actions .cancel-btn {
+  background: var(--dark-gray);
+  color: var(--text-white);
+}
+
+.modal-actions .cancel-btn:hover {
+  background: #4a4a4a;
+}
+
+.modal-actions .save-btn {
+  background: var(--gradient-pink);
+  color: white;
+}
+
+.modal-actions .save-btn:hover {
+  opacity: 0.9;
+}
+
+.modal-actions .save-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .modal-content.modal-large {
+    width: 95%;
+  }
+}
+
+
+/* Field Note */
+.field-note {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: #ffa500;
+}
+
+/* Modal description text */
+.modal-desc {
+  color: var(--text-gray);
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.modal-desc strong {
+  color: var(--primary-pink);
+}
+
+/* Current email info */
+.current-email-info {
+  background: var(--dark-gray);
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  color: var(--text-gray);
+}
+
+.current-email-info strong {
+  color: white;
+}
+
+/* Modal header with icon */
+.modal-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-header h3 svg {
+  color: var(--primary-pink);
+}
+
+
+/* Step indicator */
+.step-indicator {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.step-indicator span {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--dark-gray);
+  color: var(--text-gray);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.step-indicator span.active {
+  background: var(--gradient-pink);
+  color: white;
+}
+
+
+/* ==================== MOBILE RESPONSIVE ==================== */
+@media (max-width: 768px) {
+  .settings-page {
+    padding: 0;
+    max-width: 100%;
+  }
+
+  .settings-profile-card {
+    border-radius: 0;
+    border: none;
+    border-bottom: 8px solid var(--primary-black);
+    margin-bottom: 0;
+    padding: 20px 15px;
+  }
+
+  .profile-avatar-wrapper {
+    width: 100px;
+    height: 100px;
+  }
+
+  .profile-avatar-wrapper img {
+    border-width: 3px;
+  }
+
+  .change-avatar-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .profile-info-section h2 {
+    font-size: 1.3rem;
+  }
+
+  .view-profile-btn {
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  .settings-section {
+    background: var(--secondary-black);
+    border-radius: 12px;
+    margin: 15px;
+    padding: 0;
+    border: none;
+    overflow: hidden;
+  }
+
+  .settings-section h3 {
+    padding: 12px 15px;
+    font-size: 0.75rem;
+    color: var(--text-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: rgba(255, 255, 255, 0.02);
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+
+  .settings-list {
+    gap: 0;
+  }
+
+  .settings-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid var(--dark-gray);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .settings-item:last-child {
+    border-bottom: none;
+  }
+
+  .settings-item:hover {
+    background: var(--dark-gray);
+    border-left: none;
+  }
+
+  .settings-item:active {
+    background: var(--dark-gray);
+  }
+
+  .settings-item svg:first-child {
+    font-size: 1.3rem;
+  }
+
+  .settings-item-info span {
+    font-size: 0.95rem;
+  }
+
+  .settings-item-info p {
+    display: none;
+  }
+
+  .settings-item-static {
+    padding: 15px;
+    border-radius: 0;
+    background: transparent;
+    border-bottom: 1px solid var(--dark-gray);
+  }
+
+  .privacy-select {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  .logout-btn {
+    margin: 15px;
+    border-radius: 10px;
+    padding: 14px;
+  }
+
+  /* Modal Mobile */
+  .modal-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .modal-content {
+    width: 100%;
+    max-width: 100%;
+    max-height: 90vh;
+    border-radius: 20px 20px 0 0;
+    margin: 0;
+  }
+
+  .modal-content.modal-large {
+    width: 100%;
+  }
+
+  .modal-header {
+    padding: 15px 20px;
+  }
+
+  .modal-header h3 {
+    font-size: 1.1rem;
+  }
+
+  .modal-body {
+    padding: 15px 20px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .form-group {
+    margin-bottom: 12px;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    padding: 12px 14px;
+    font-size: 0.9rem;
+  }
+
+  .modal-actions {
+    padding: 15px 20px;
+    gap: 10px;
+  }
+
+  .modal-actions .cancel-btn,
+  .modal-actions .save-btn {
+    padding: 12px;
+    font-size: 0.9rem;
+  }
+}

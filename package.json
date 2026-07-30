@@ -1,0 +1,29 @@
+{
+  "name": "galaxy-chicken-platform",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Galaxy Chicken social platform monorepo",
+  "workspaces": [
+    "apps/user-web",
+    "apps/user-api",
+    "apps/admin-web",
+    "apps/admin-api"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "email:test": "node scripts/test-email.mjs",
+    "db:migrate": "node scripts/migrate-database.mjs",
+    "db:encrypt-payouts": "node scripts/backfill-payout-encryption.mjs",
+    "db:create-admin": "node scripts/create-admin.mjs",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "check": "node scripts/quality-gate.mjs && node scripts/check-javascript.mjs apps/user-api/src && node scripts/check-javascript.mjs apps/admin-api/src",
+    "security:audit": "node scripts/audit-dependencies.mjs",
+    "ci": "npm run check && npm run test && npm run security:audit && npm run build",
+    "smoke:runtime": "node scripts/runtime-smoke.mjs"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0",
+    "npm": ">=10.0.0"
+  }
+}

@@ -1,0 +1,127 @@
+.calculator-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.calculator-modal {
+  background: var(--secondary-black);
+  border-radius: 20px;
+  padding: 25px;
+  width: 320px;
+  position: relative;
+  border: 1px solid var(--dark-gray);
+}
+
+.calculator-modal .close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  padding: 8px;
+  background: var(--dark-gray);
+  color: var(--text-white);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.calculator-modal .close-btn:hover {
+  background: var(--primary-pink);
+}
+
+.calculator-title {
+  text-align: center;
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  background: var(--gradient-pink);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.calculator-display {
+  background: var(--dark-gray);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  text-align: right;
+}
+
+.equation {
+  font-size: 0.9rem;
+  color: var(--text-gray);
+  min-height: 20px;
+  margin-bottom: 5px;
+}
+
+.result {
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: var(--text-white);
+  word-break: break-all;
+}
+
+.calculator-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.calc-btn {
+  padding: 18px;
+  font-size: 1.2rem;
+  font-weight: 500;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.calc-btn.number {
+  background: var(--dark-gray);
+  color: var(--text-white);
+}
+
+.calc-btn.number:hover {
+  background: #4a4a4a;
+}
+
+.calc-btn.zero {
+  grid-column: span 2;
+}
+
+.calc-btn.function {
+  background: var(--primary-black);
+  color: var(--primary-pink);
+}
+
+.calc-btn.function:hover {
+  background: var(--dark-gray);
+}
+
+.calc-btn.operator {
+  background: var(--primary-pink);
+  color: white;
+}
+
+.calc-btn.operator:hover {
+  background: var(--primary-pink-dark);
+}
+
+.calc-btn.equal {
+  background: var(--gradient-pink);
+  color: white;
+}
+
+.calc-btn.equal:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-pink);
+}
+
+.calc-btn:active {
+  transform: scale(0.95);
+}
