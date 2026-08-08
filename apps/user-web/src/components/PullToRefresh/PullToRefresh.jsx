@@ -2,48 +2,73 @@ import { useState, useRef, useCallback } from 'react'
 import { Loader } from 'lucide-react'
 import './PullToRefresh.css'
 
+function findScrollParent(element) {
+  let current = element?.parentElement
+  while (current) {
+    const { overflowY } = window.getComputedStyle(current)
+    if (/(auto|scroll|overlay)/.test(overflowY)) return current
+    current = current.parentElement
+  }
+  return document.scrollingElement
+}
+
 function PullToRefresh({ onRefresh, children, disabled = false }) {
-  const [pulling, setPulling] = useState(false)
   const [refreshing, setRefreshing] = useState(false)
   const [pullDistance, setPullDistance] = useState(0)
   const containerRef = useRef(null)
-  const startY = useRef(0)
-  const currentY = useRef(0)
+  const gestureRef = useRef({ eligible: false, pulling: false, startY: 0 })
+  const pullDistanceRef = useRef(0)
   
   const THRESHOLD = 80
   const MAX_PULL = 120
 
   const handleTouchStart = useCallback((e) => {
     if (disabled || refreshing) return
-    const scrollTop = containerRef.current?.scrollTop || 0
-    if (scrollTop > 0) return
-    
-    startY.current = e.touches[0].clientY
-    setPulling(true)
+    const scrollParent = findScrollParent(containerRef.current)
+    const scrollTop = scrollParent?.scrollTop || 0
+    gestureRef.current = {
+      eligible: scrollTop <= 1,
+      pulling: false,
+      startY: e.touches[0].clientY
+    }
+    pullDistanceRef.current = 0
   }, [disabled, refreshing])
 
   const handleTouchMove = useCallback((e) => {
-    if (!pulling || disabled || refreshing) return
-    
-    currentY.current = e.touches[0].clientY
-    const diff = currentY.current - startY.current
-    
-    if (diff > 0) {
-      const distance = Math.min(diff * 0.5, MAX_PULL)
-      setPullDistance(distance)
-      
-      if (distance > 10) {
-        e.preventDefault()
-      }
+    const gesture = gestureRef.current
+    if (!gesture.eligible || disabled || refreshing) return
+
+    const diff = e.touches[0].clientY - gesture.startY
+    if (diff <= 0) {
+      // An upward swipe belongs to the normal feed scroll, never pull-to-refresh.
+      gesture.eligible = false
+      gesture.pulling = false
+      pullDistanceRef.current = 0
+      setPullDistance(0)
+      return
     }
-  }, [pulling, disabled, refreshing])
+
+    const distance = Math.min(diff * 0.5, MAX_PULL)
+    gesture.pulling = true
+    pullDistanceRef.current = distance
+    setPullDistance(distance)
+
+    if (distance > 10) {
+      e.preventDefault()
+    }
+  }, [disabled, refreshing])
 
   const handleTouchEnd = useCallback(async () => {
-    if (!pulling || disabled) return
-    
-    setPulling(false)
-    
-    if (pullDistance >= THRESHOLD && onRefresh) {
+    const shouldRefresh = (
+      gestureRef.current.pulling &&
+      pullDistanceRef.current >= THRESHOLD &&
+      Boolean(onRefresh)
+    )
+    gestureRef.current = { eligible: false, pulling: false, startY: 0 }
+    pullDistanceRef.current = 0
+    setPullDistance(0)
+
+    if (shouldRefresh && !disabled) {
       setRefreshing(true)
       if (navigator.vibrate) navigator.vibrate(30)
       
@@ -55,9 +80,13 @@ function PullToRefresh({ onRefresh, children, disabled = false }) {
       
       setRefreshing(false)
     }
-    
+  }, [onRefresh, disabled])
+
+  const handleTouchCancel = useCallback(() => {
+    gestureRef.current = { eligible: false, pulling: false, startY: 0 }
+    pullDistanceRef.current = 0
     setPullDistance(0)
-  }, [pulling, pullDistance, onRefresh, disabled])
+  }, [])
 
   const indicatorStyle = {
     transform: `translateY(${refreshing ? THRESHOLD : pullDistance}px)`,
@@ -73,6 +102,7 @@ function PullToRefresh({ onRefresh, children, disabled = false }) {
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
+      onTouchCancel={handleTouchCancel}
     >
       <div className="pull-indicator" style={indicatorStyle}>
         {refreshing ? (

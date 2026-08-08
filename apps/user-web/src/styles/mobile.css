@@ -1862,8 +1862,8 @@
 @media (max-width: 768px) {
   .pull-to-refresh-container {
     min-height: 100%;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
+    overflow: visible;
+    touch-action: pan-y pinch-zoom;
   }
 
   .pull-indicator {

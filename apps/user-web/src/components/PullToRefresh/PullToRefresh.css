@@ -1,9 +1,8 @@
 .pull-to-refresh-container {
   position: relative;
-  overflow-y: auto;
-  overflow-x: hidden;
-  height: 100%;
-  -webkit-overflow-scrolling: touch;
+  min-height: 100%;
+  overflow: visible;
+  touch-action: pan-y pinch-zoom;
 }
 
 .pull-indicator {
@@ -67,12 +66,7 @@
   min-height: 100%;
 }
 
-/* Mobile only */
 @media (min-width: 769px) {
-  .pull-to-refresh-container {
-    overflow: visible;
-  }
-  
   .pull-indicator {
     display: none;
   }

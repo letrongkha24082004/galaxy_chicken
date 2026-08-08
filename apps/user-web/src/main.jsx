@@ -18,7 +18,30 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
     })
   })
 } else if (import.meta.env.DEV && 'serviceWorker' in navigator) {
-  navigator.serviceWorker.getRegistrations().then((registrations) => {
-    registrations.forEach((registration) => registration.unregister())
+  const resetDevelopmentServiceWorker = async () => {
+    const wasControlled = Boolean(navigator.serviceWorker.controller)
+    const registrations = await navigator.serviceWorker.getRegistrations()
+    await Promise.all(registrations.map((registration) => registration.unregister()))
+
+    if ('caches' in window) {
+      const cacheNames = await caches.keys()
+      await Promise.all(
+        cacheNames
+          .filter((cacheName) => cacheName.startsWith('galaxy-chicken-'))
+          .map((cacheName) => caches.delete(cacheName))
+      )
+    }
+
+    const reloadKey = 'gc-dev-service-worker-reset'
+    if (wasControlled && sessionStorage.getItem(reloadKey) !== 'done') {
+      sessionStorage.setItem(reloadKey, 'done')
+      window.location.reload()
+    } else if (!wasControlled) {
+      sessionStorage.removeItem(reloadKey)
+    }
+  }
+
+  void resetDevelopmentServiceWorker().catch((error) => {
+    console.warn('Không thể dọn cache development:', error)
   })
 }

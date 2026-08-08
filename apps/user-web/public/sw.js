@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v3'
+const CACHE_VERSION = 'v4'
 const SHELL_CACHE = `galaxy-chicken-shell-${CACHE_VERSION}`
 const RUNTIME_CACHE = `galaxy-chicken-runtime-${CACHE_VERSION}`
 const STATIC_ASSETS = [
@@ -40,7 +40,10 @@ self.addEventListener('fetch', (event) => {
   if (
     url.origin !== self.location.origin ||
     url.pathname.startsWith('/api/') ||
-    url.pathname.startsWith('/uploads/')
+    url.pathname.startsWith('/uploads/') ||
+    url.pathname.startsWith('/src/') ||
+    url.pathname.startsWith('/@') ||
+    url.pathname.includes('/node_modules/.vite/')
   ) {
     return
   }

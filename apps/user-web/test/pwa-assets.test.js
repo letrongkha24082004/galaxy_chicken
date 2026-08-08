@@ -38,3 +38,15 @@ test('manifest chỉ khai báo biểu tượng đúng kích thước thực tế
 test('Apple touch icon có kích thước chuẩn 180px', async () => {
   assert.deepEqual(await readPngSize('apple-touch-icon.png'), { width: 180, height: 180 })
 })
+
+test('development dọn service worker/cache và worker không cache module Vite', async () => {
+  const [mainSource, workerSource] = await Promise.all([
+    readFile(new URL('../src/main.jsx', import.meta.url), 'utf8'),
+    readFile(`${publicDirectory}/sw.js`, 'utf8')
+  ])
+
+  assert.match(mainSource, /getRegistrations\(\)/)
+  assert.match(mainSource, /cacheName\.startsWith\('galaxy-chicken-'\)/)
+  assert.match(workerSource, /url\.pathname\.startsWith\('\/src\/'\)/)
+  assert.match(workerSource, /url\.pathname\.startsWith\('\/@'\)/)
+})

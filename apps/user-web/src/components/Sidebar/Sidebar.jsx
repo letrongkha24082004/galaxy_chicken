@@ -9,6 +9,10 @@ import Chatbot from '../Chatbot/Chatbot'
 import SpinWheel from '../SpinWheel/SpinWheel'
 import { API_CONFIG } from '../../config/api'
 import { authenticatedFetch } from '../../utils/authenticatedFetch'
+import ChickenRageOverlay, {
+  getRandomChickenRageMessage,
+  useChickenRage
+} from '../ChickenRageOverlay/ChickenRageOverlay'
 import './Sidebar.css'
 
 function Sidebar() {
@@ -34,11 +38,15 @@ function Sidebar() {
   // Logo interaction states
   const [chickenMood, setChickenMood] = useState('normal') // normal, happy, excited, sleeping, waving, angry
   const [chickenMessage, setChickenMessage] = useState('')
-  const [rageMessage, setRageMessage] = useState('') // Message riêng cho rage mode
   const [clickCount, setClickCount] = useState(0)
   const [isAnimating, setIsAnimating] = useState(false)
-  const [eggs, setEggs] = useState([]) // Trứng bay
-  const [showRageMode, setShowRageMode] = useState(false) // Chế độ tức giận toàn màn hình
+  const {
+    isRaging,
+    rageMessage,
+    rageEggs,
+    triggerRage,
+    dismissRage
+  } = useChickenRage()
 
   const greetings = [
     'Cục cục! Chào bạn! 🐔',
@@ -58,32 +66,6 @@ function Sidebar() {
     'Mình bay lên mặt trăng nè! 🌙',
     'Bạn vui quá, mình cũng vui! 💫'
   ]
-
-  const angryMessages = [
-    'Cục cục! Cho mình nghỉ một chút! 😤',
-    'Ôi, bấm nhiều quá rồi! 🔥',
-    'Gà Galaxy đang chóng mặt! 💫',
-    'Từ từ thôi bạn ơi! 🐔',
-    'Một quãng nghỉ nhé! 🌟'
-  ]
-
-  // Ném trứng
-  const throwEggs = () => {
-    const newEggs = []
-    for (let i = 0; i < 5; i++) {
-      newEggs.push({
-        id: Date.now() + i,
-        x: Math.random() * 100 - 50,
-        y: Math.random() * 100 - 50,
-        rotation: Math.random() * 720 - 360,
-        delay: i * 0.1
-      })
-    }
-    setEggs(newEggs)
-    
-    // Xóa trứng sau animation
-    setTimeout(() => setEggs([]), 2000)
-  }
 
   // Theme toggle handlers
   const handleDragStart = (e) => {
@@ -226,17 +208,13 @@ function Sidebar() {
 
     if (newClickCount >= 10) {
       // Super angry mode - bay ra giữa màn hình với lửa!
-      const msg = angryMessages[Math.floor(Math.random() * angryMessages.length)]
+      const msg = getRandomChickenRageMessage()
       setChickenMood('angry')
       setChickenMessage(msg)
-      setRageMessage(msg) // Lưu message riêng cho rage mode
-      setShowRageMode(true)
-      throwEggs()
+      triggerRage(msg)
       setClickCount(0)
       
       setTimeout(() => {
-        setShowRageMode(false)
-        setRageMessage('')
         setChickenMood('normal')
         setChickenMessage('')
         setIsAnimating(false)
@@ -377,7 +355,7 @@ function Sidebar() {
               )}
               
               {/* Trứng bay */}
-              {eggs.map(egg => (
+              {rageEggs.map(egg => (
                 <span 
                   key={egg.id} 
                   className="flying-egg"
@@ -398,7 +376,7 @@ function Sidebar() {
             </div>
           </div>
           
-          {chickenMessage && !showRageMode && (
+          {chickenMessage && !isRaging && (
             <div className={`chicken-speech-bubble ${chickenMood === 'angry' ? 'angry-bubble' : ''}`}>
               <span>{chickenMessage}</span>
             </div>
@@ -455,46 +433,12 @@ function Sidebar() {
       {showChatbot && <Chatbot onClose={() => setShowChatbot(false)} />}
       {showSpinWheel && <SpinWheel onClose={() => setShowSpinWheel(false)} />}
       
-      {/* Rage Mode Overlay - Con gà tức giận bay ra giữa màn hình */}
-      {showRageMode && (
-        <div className="rage-mode-overlay">
-          <div className="fire-background">
-            {[...Array(20)].map((_, i) => (
-              <span key={i} className="fire-particle" style={{ '--delay': `${i * 0.1}s`, '--x': `${Math.random() * 100}%` }}>🔥</span>
-            ))}
-          </div>
-          <div className="rage-chicken">
-            <span className="rage-chicken-icon">
-              <img src="/chicken-gian.png" alt="Angry Chicken" style={{ width: '150px', height: '150px', objectFit: 'contain' }} />
-            </span>
-            <div className="rage-aura"></div>
-            <div className="rage-flames">
-              <span className="flame flame-1">🔥</span>
-              <span className="flame flame-2">🔥</span>
-              <span className="flame flame-3">🔥</span>
-              <span className="flame flame-4">🔥</span>
-              <span className="flame flame-5">🔥</span>
-            </div>
-          </div>
-          <div className="rage-message">
-            <span>{rageMessage}</span>
-          </div>
-          {eggs.map(egg => (
-            <span 
-              key={egg.id} 
-              className="rage-egg"
-              style={{
-                '--egg-x': `${egg.x}vw`,
-                '--egg-y': `${egg.y}vh`,
-                '--egg-rotation': `${egg.rotation}deg`,
-                animationDelay: `${egg.delay}s`
-              }}
-            >
-              🥚
-            </span>
-          ))}
-        </div>
-      )}
+      <ChickenRageOverlay
+        open={isRaging}
+        message={rageMessage}
+        eggs={rageEggs}
+        onDismiss={dismissRage}
+      />
     </>
   )
 }

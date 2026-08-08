@@ -10,6 +10,10 @@ import CalendarModal from '../Calendar/Calendar'
 import MapModal from '../Map/Map'
 import Chatbot from '../Chatbot/Chatbot'
 import SpinWheel from '../SpinWheel/SpinWheel'
+import ChickenRageOverlay, {
+  getRandomChickenRageMessage,
+  useChickenRage
+} from '../ChickenRageOverlay/ChickenRageOverlay'
 import useAccessibleDialog from '../../hooks/useAccessibleDialog'
 import './Header.css'
 
@@ -92,21 +96,30 @@ function Header() {
   const [chickenClickCount, setChickenClickCount] = useState(0)
   const [chickenSpeech, setChickenSpeech] = useState('')
   const [showChickenSpeech, setShowChickenSpeech] = useState(false)
+  const {
+    isRaging,
+    rageMessage,
+    rageEggs,
+    triggerRage,
+    dismissRage
+  } = useChickenRage()
 
   const handleChickenClick = () => {
     const newCount = chickenClickCount + 1
     setChickenClickCount(newCount)
-    
+
+    if (newCount >= 10) {
+      setShowChickenSpeech(false)
+      triggerRage(getRandomChickenRageMessage())
+      setChickenClickCount(0)
+      return
+    }
+
     const msg = chickenMessages[Math.floor(Math.random() * chickenMessages.length)]
     setChickenSpeech(msg)
     setShowChickenSpeech(true)
-    
+
     setTimeout(() => setShowChickenSpeech(false), 2000)
-    
-    if (newCount >= 10) {
-      alert('🐔💢 CỤC CỤC CỤC!!! Con gà đang tức giận!')
-      setChickenClickCount(0)
-    }
   }
 
   return (
@@ -205,6 +218,13 @@ function Header() {
       {showChickenSpeech && (
         <div className="chicken-speech">{chickenSpeech}</div>
       )}
+
+      <ChickenRageOverlay
+        open={isRaging}
+        message={rageMessage}
+        eggs={rageEggs}
+        onDismiss={dismissRage}
+      />
 
       {/* Mobile Search Modal */}
       {showMobileSearch && (

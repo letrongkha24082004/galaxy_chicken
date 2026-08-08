@@ -1285,7 +1285,8 @@
 /* Mobile Optimizations */
 @media (max-width: 768px) {
   .home {
-    height: calc(var(--app-viewport-height, 100dvh) - 120px);
+    height: auto;
+    min-height: 100%;
     padding-bottom: env(safe-area-inset-bottom, 0);
   }
   
